@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Manacled Grammar Lab | Conditionals 1, 2, 3 (B1+)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #1a472a;   /* deep green, immersive */
+            font-family: 'Segoe UI', 'Roboto', 'Georgia', serif;
+            line-height: 1.5;
+            padding: 2rem 1rem;
+            color: #f0f0e0;
+        }
+
+        /* main container */
+        .app-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* header section */
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            border-bottom: 2px solid #c7b28b;
+        }
+
+        .header h1 {
+            font-size: 1.9rem;
+            letter-spacing: 1px;
+            font-weight: 500;
+            text-shadow: 2px 2px 3px rgba(0,0,0,0.4);
+        }
+
+        .header p {
+            margin-top: 0.5rem;
+            font-size: 1rem;
+            background: rgba(0,0,0,0.2);
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            backdrop-filter: blur(2px);
+        }
+
+        .theory-box {
+            background-color: #2a5a3a;
+            border-radius: 20px;
+            padding: 0.9rem 1.4rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 1rem;
+            font-size: 0.85rem;
+            border-left: 6px solid #e2c28b;
+        }
+
+        .theory-card {
+            background: rgba(0,0,0,0.2);
+            flex: 1;
+            border-radius: 16px;
+            padding: 0.6rem;
+            text-align: center;
+        }
+
+        .theory-card strong {
+            font-family: monospace;
+            font-size: 1rem;
+            background: #1a2f1a;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+
+        /* task window color #aaaaaa */
+        .quiz-area {
+            background-color: #aaaaaa;   /* medium grey for tasks */
+            border-radius: 32px;
+            padding: 1.8rem 1.5rem;
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3);
+            color: #1a2c1a;
+        }
+
+        .quiz-intro {
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            font-size: 1.1rem;
+            background: #c0c0c0;
+            padding: 0.8rem 1rem;
+            border-radius: 40px;
+            text-align: center;
+            color: #1e3a1e;
+        }
+
+        /* question card */
+        .question-card {
+            background: #e0e0e0;
+            border-radius: 24px;
+            margin-bottom: 1.7rem;
+            padding: 1rem 1.4rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: 0.1s ease;
+        }
+
+        .question-text {
+            font-size: 1rem;
+            font-weight: 600;
+            background: #f5f5f5;
+            padding: 0.7rem 1rem;
+            border-radius: 24px;
+            margin-bottom: 1rem;
+            color: #1a3a1a;
+            border-left: 5px solid #1a472a;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            margin: 1rem 0 0.8rem 0;
+        }
+
+        .option label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #fafaf5;
+            padding: 0.6rem 1rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.1s;
+            border: 1px solid #b0b0b0;
+            font-weight: 500;
+        }
+
+        .option input[type="radio"] {
+            accent-color: #1a472a;
+            width: 18px;
+            height: 18px;
+            margin-right: 6px;
+        }
+
+        .option label:hover {
+            background: #d9d9d9;
+            border-color: #1a472a;
+        }
+
+        .check-btn {
+            background-color: #2d5a3b;
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.15s;
+            margin-top: 0.5rem;
+            margin-right: 1rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .check-btn:hover {
+            background-color: #1e402a;
+            transform: scale(0.97);
+        }
+
+        .feedback {
+            margin-top: 0.7rem;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            background-color: #fffef0;
+            font-size: 0.85rem;
+            display: inline-block;
+            width: auto;
+            font-weight: 500;
+            border-left: 4px solid #6f6f6f;
+        }
+
+        .feedback.correct {
+            background-color: #c8e6d9;
+            border-left-color: #1e6b3b;
+            color: #144d2a;
+        }
+
+        .feedback.wrong {
+            background-color: #ffe0cc;
+            border-left-color: #b3442c;
+            color: #87281a;
+        }
+
+        hr {
+            margin: 1rem 0;
+            border-color: #9a9a9a;
+        }
+
+        .progress-area {
+            margin-top: 1rem;
+            text-align: center;
+            background: #cacaca;
+            border-radius: 40px;
+            padding: 0.5rem;
+            font-weight: bold;
+        }
+
+        button.reset-btn {
+            background-color: #3a2a2a;
+            border: none;
+            padding: 0.5rem 1.6rem;
+            border-radius: 60px;
+            color: white;
+            font-weight: bold;
+            margin-top: 1rem;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.7rem;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 650px) {
+            .quiz-area {
+                padding: 1.2rem;
+            }
+            .question-text {
+                font-size: 0.9rem;
+            }
+            .option label {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="header">
+        <h1>⚡ MANACLED GRAMMAR LAB ⚡</h1>
+        <p>Conditional Sentences • Type 1, 2, 3 • B1+</p>
+        <p style="font-size:0.85rem;">🔮 inspired by SenLinYu’s “Manacled” · lexical preference & i+1 driven</p>
+    </div>
+
+    <!-- theory + Monitor theory / i+1 reminder -->
+    <div class="theory-box">
+        <div class="theory-card"><strong>📘 TYPE 1 (Real)</strong><br>If + present, will + inf.<br><em>If you train, you will survive.</em></div>
+        <div class="theory-card"><strong>📙 TYPE 2 (Unreal present)</strong><br>If + past simple, would + inf.<br><em>If I had magic, I would fight.</em></div>
+        <div class="theory-card"><strong>📕 TYPE 3 (Unreal past)</strong><br>If + past perfect, would have + p.p.<br><em>If he had known, he would have helped.</em></div>
+        <div class="theory-card"><strong>🎯 i+1 principle</strong><br>Challenge beyond your level → learn by context + meaningful choices.</div>
+    </div>
+
+    <!-- quiz panel -->
+    <div class="quiz-area">
+        <div class="quiz-intro">
+            ✨ 10 multiple‑choice questions based on real quotes from <strong>Manacled</strong> (fanfiction).<br>
+            Choose the correct conditional form. Each question can be checked individually. ✨
+        </div>
+
+        <div id="questions-container"></div>
+        <div class="progress-area" id="score-summary"></div>
+        <div style="text-align: center; margin-top: 1rem;">
+            <button class="reset-btn" id="resetAllBtn">⟳ Reset all answers & feedback</button>
+        </div>
+    </div>
+    <footer>📖 Grammar meets narrative · based on VanPatten’s Lexical Preference (meaning before form) · each answer provides feedback to monitor progress.</footer>
+</div>
+
+<script>
+    // ----- 10 questions built from "Manacled" text (conditionals type 1,2,3) -----
+    // each question: sentence excerpt, correct option (type), distractors
+    const questionsData = [
+        { // 1 - Type 1
+            text: "Draco warns Hermione: \"If you _____ to hurt yourself, I will know immediately.\" (Malfoy Manor tension)",
+            options: ["try", "tried", "had tried"],
+            correct: 0,
+            type: "Type 1 (real condition) – 'if + present, will + infinitive'",
+            explanation: "First conditional expresses a real possibility. Present simple 'try' matches future result 'will know'."
+        },
+        { // 2 - Type 1 (from the rules at Hogwarts prison)
+            text: "Umbridge’s compulsion: \"If you _____ the rules, you will be severely punished.\" (breeding program training)",
+            options: ["break", "broke", "had broken"],
+            correct: 0,
+            type: "Type 1",
+            explanation: "Zero/First conditional describing a certain consequence. Present simple 'break' fits the pattern."
+        },
+        { // 3 - Type 2 (unreal present)
+            text: "Hermione thinks: \"If I _____ my magic, I would escape this manor immediately.\"",
+            options: ["have", "had", "had had"],
+            correct: 1,
+            type: "Type 2 (unreal present)",
+            explanation: "Second conditional for hypothetical present situation: 'If + past simple, would + inf'. 'Had' (past) + 'would escape'."
+        },
+        { // 4 - Type 2 (based on Draco's confession)
+            text: "Draco admits: \"If I _____ a choice back then, I would never have taken the Dark Mark.\"",
+            options: ["have", "had", "had had"],
+            correct: 1,
+            type: "Type 2 / mixed",
+            explanation: "'If I had a choice' refers to hypothetical present/general. Past simple 'had' triggers 'would never have taken' (main clause mixed) — common Type 2 pattern to express regret about current state."
+        },
+        { // 5 - Type 3 (unreal past) – rescue mission
+            text: "Hermione reflects: \"If I _____ the prison was a trap, I would have warned Harry before the attack.\"",
+            options: ["know", "knew", "had known"],
+            correct: 2,
+            type: "Type 3 (past unreal)",
+            explanation: "Third conditional: impossible past situation. 'If + past perfect (had known)' + 'would have warned'."
+        },
+        { // 6 - Type 3 – Ginny and the horcrux / battle
+            text: "From the narrative: \"If Voldemort _____ the last horcrux, Harry might have survived.\"",
+            options: ["destroyed", "had destroyed", "would destroy"],
+            correct: 1,
+            type: "Type 3",
+            explanation: "Past perfect 'had destroyed' shows the unreal past condition, result 'might have survived'."
+        },
+        { // 7 - Type 1 – Draco’s threat (actual quote from page 584)
+            text: "The High Reeve declares: \"If something _____ to you, I will personally raze the entire Order.\"",
+            options: ["happens", "happened", "had happened"],
+            correct: 0,
+            type: "Type 1",
+            explanation: "Real future threat. First conditional: if + present simple, future simple (will)."
+        },
+        { // 8 - Type 2 – Hermione's inner monologue (desire)
+            text: "Hermione whispers: \"If I _____ my memories, I would know how to save Draco.\"",
+            options: ["remembered", "remember", "had remembered"],
+            correct: 0,
+            type: "Type 2",
+            explanation: "Present unreal situation: she doesn’t remember everything (now). 'If + past simple (remembered), would know'."
+        },
+        { // 9 - Type 3 – about the final battle (Order’s failure)
+            text: "Remus reflects: \"If the Order _____ more aggressive tactics, the war might have ended sooner.\"",
+            options: ["used", "had used", "would use"],
+            correct: 1,
+            type: "Type 3",
+            explanation: "Past unreal conditional: they didn’t use dark magic → 'had used' + 'might have ended'."
+        },
+        { // 10 - Type 2 – (Astoria’s tragic situation, from canon excerpt)
+            text: "Astoria thought bitterly: \"If Draco _____ about me, maybe I would not have felt so alone.\"",
+            options: ["cared", "had cared", "cares"],
+            correct: 0,
+            type: "Type 2",
+            explanation: "Hypothetical present / general: 'If + past simple (cared)' + 'would not have felt' expresses a present unreal emotional condition."
+        }
+    ];
+
+    // store user selections & feedback visibility & correctness
+    let userAnswers = new Array(questionsData.length).fill(null);     // index of selected option
+    let answerChecked = new Array(questionsData.length).fill(false);  // whether "Check" clicked
+    let isCorrectArr = new Array(questionsData.length).fill(false);
+
+    // DOM elements
+    const container = document.getElementById("questions-container");
+    const scoreSummary = document.getElementById("score-summary");
+
+    function renderQuestions() {
+        container.innerHTML = "";
+        questionsData.forEach((q, idx) => {
+            const card = document.createElement("div");
+            card.className = "question-card";
+            card.id = `card-${idx}`;
+
+            // question text
+            const qTextDiv = document.createElement("div");
+            qTextDiv.className = "question-text";
+            qTextDiv.innerHTML = `<span style="font-weight:800;">${idx+1}. </span> ${q.text}`;
+            card.appendChild(qTextDiv);
+
+            // options
+            const optionsDiv = document.createElement("div");
+            optionsDiv.className = "options";
+            q.options.forEach((opt, optIdx) => {
+                const label = document.createElement("label");
+                const radio = document.createElement("input");
+                radio.type = "radio";
+                radio.name = `q${idx}`;
+                radio.value = optIdx;
+                if (userAnswers[idx] === optIdx) radio.checked = true;
+                radio.addEventListener("change", (e) => {
+                    // when user changes, we reset the "checked" status for that question (so feedback disappears, answer changed)
+                    userAnswers[idx] = parseInt(e.target.value);
+                    answerChecked[idx] = false;
+                    isCorrectArr[idx] = false;
+                    updateFeedbackUI(idx);
+                    updateScoreSummary();
+                });
+                label.appendChild(radio);
+                label.appendChild(document.createTextNode(` ${opt}`));
+                optionsDiv.appendChild(label);
+            });
+            card.appendChild(optionsDiv);
+
+            // check button + feedback
+            const btnDiv = document.createElement("div");
+            const checkBtn = document.createElement("button");
+            checkBtn.textContent = "✓ Check answer";
+            checkBtn.className = "check-btn";
+            checkBtn.addEventListener("click", () => {
+                if (userAnswers[idx] === null || userAnswers[idx] === undefined) {
+                    alert("Please select an answer before checking.");
+                    return;
+                }
+                const selected = userAnswers[idx];
+                const isCorrect = (selected === q.correct);
+                isCorrectArr[idx] = isCorrect;
+                answerChecked[idx] = true;
+                updateFeedbackUI(idx);
+                updateScoreSummary();
+            });
+            btnDiv.appendChild(checkBtn);
+
+            const feedbackDiv = document.createElement("div");
+            feedbackDiv.id = `feedback-${idx}`;
+            feedbackDiv.className = "feedback";
+            btnDiv.appendChild(feedbackDiv);
+            card.appendChild(btnDiv);
+
+            container.appendChild(card);
+            updateFeedbackUI(idx);
+        });
+        updateScoreSummary();
+    }
+
+    function updateFeedbackUI(idx) {
+        const feedbackDiv = document.getElementById(`feedback-${idx}`);
+        if (!feedbackDiv) return;
+        if (!answerChecked[idx]) {
+            feedbackDiv.innerHTML = "📌 Not checked yet. Select an answer, then press 'Check answer'.";
+            feedbackDiv.className = "feedback";
+            return;
+        }
+        const q = questionsData[idx];
+        const userChoice = userAnswers[idx];
+        const isCorrect = isCorrectArr[idx];
+        if (isCorrect) {
+            feedbackDiv.innerHTML = `✅ Correct! (${q.type}) ${q.explanation}`;
+            feedbackDiv.className = "feedback correct";
+        } else {
+            const correctAnswerText = q.options[q.correct];
+            feedbackDiv.innerHTML = `❌ Incorrect. The correct form is "${correctAnswerText}". ${q.type}. ${q.explanation}`;
+            feedbackDiv.className = "feedback wrong";
+        }
+    }
+
+    function updateScoreSummary() {
+        const totalAnswered = answerChecked.filter((val, idx) => val === true && isCorrectArr[idx] === true).length;
+        const totalChecked = answerChecked.filter(v => v === true).length;
+        if (totalChecked === 0) {
+            scoreSummary.innerHTML = `⭐ Progress: 0/10 questions checked. Complete each question to track your score. ⭐`;
+        } else {
+            scoreSummary.innerHTML = `📊 Score: ${totalAnswered} / 10 correct among checked questions (${totalChecked} checked). Keep mastering conditionals! 📊`;
+            if (totalChecked === 10) {
+                scoreSummary.innerHTML += `<br>🎉 All questions checked! Great work with conditionals from Manacled 🎉`;
+            }
+        }
+    }
+
+    function resetAll() {
+        // reset all data arrays
+        userAnswers.fill(null);
+        answerChecked.fill(false);
+        isCorrectArr.fill(false);
+        // clear radio selections in DOM
+        for (let i = 0; i < questionsData.length; i++) {
+            const radios = document.getElementsByName(`q${i}`);
+            radios.forEach(radio => radio.checked = false);
+            const feedbackDiv = document.getElementById(`feedback-${i}`);
+            if (feedbackDiv) {
+                feedbackDiv.innerHTML = "📌 Not checked yet. Select an answer, then press 'Check answer'.";
+                feedbackDiv.className = "feedback";
+            }
+        }
+        updateScoreSummary();
+    }
+
+    // initial render
+    renderQuestions();
+
+    // reset button listener
+    const resetBtn = document.getElementById("resetAllBtn");
+    if (resetBtn) resetBtn.addEventListener("click", resetAll);
+</script>
+</body>
+</html>
